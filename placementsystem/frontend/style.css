@@ -1,0 +1,116 @@
+body {
+
+    font-family: Arial;
+
+    background-color: #f0f2f5;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+.container {
+
+    width: 80%;
+
+    margin: auto;
+
+    padding: 20px;
+}
+
+h1 {
+
+    text-align: center;
+
+    color: darkblue;
+
+    margin-bottom: 40px;
+}
+
+.section {
+
+    background-color: white;
+
+    padding: 20px;
+
+    margin-bottom: 30px;
+
+    border-radius: 10px;
+
+    box-shadow: 0px 0px 10px gray;
+}
+
+h2 {
+
+    color: blue;
+}
+
+input {
+
+    width: 95%;
+
+    padding: 10px;
+
+    margin-top: 10px;
+
+    margin-bottom: 10px;
+
+    border-radius: 5px;
+
+    border: 1px solid gray;
+}
+
+button {
+
+    padding: 10px 20px;
+
+    background-color: blue;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    margin-top: 10px;
+}
+
+button:hover {
+
+    background-color: darkblue;
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 20px;
+}
+
+table, th, td {
+
+    border: 1px solid gray;
+}
+
+th {
+
+    background-color: blue;
+
+    color: white;
+}
+
+th, td {
+
+    padding: 10px;
+
+    text-align: center;
+}
+
+ul {
+
+    margin-top: 10px;
+}

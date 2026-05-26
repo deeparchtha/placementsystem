@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Placement Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Placement Management System</h1>
+
+    <!-- ================= ADD STUDENT ================= -->
+
+    <div class="section">
+
+        <h2>Add Student</h2>
+
+        <input type="text"
+               id="studentId"
+               placeholder="Student ID">
+
+        <input type="text"
+               id="studentName"
+               placeholder="Student Name">
+
+        <input type="text"
+               id="studentBranch"
+               placeholder="Branch">
+
+        <input type="text"
+               id="studentCgpa"
+               placeholder="CGPA">
+
+        <button onclick="addStudent()">
+            Add Student
+        </button>
+
+    </div>
+
+    <!-- ================= VIEW STUDENTS ================= -->
+
+    <div class="section">
+
+        <h2>View Students</h2>
+
+        <table id="studentTable">
+
+            <tr>
+
+                <th>ID</th>
+                <th>Name</th>
+                <th>Branch</th>
+                <th>CGPA</th>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+    <!-- ================= ADD COMPANY ================= -->
+
+    <div class="section">
+
+        <h2>Add Company</h2>
+
+        <input type="text"
+               id="companyId"
+               placeholder="Company ID">
+
+        <input type="text"
+               id="companyName"
+               placeholder="Company Name">
+
+        <input type="text"
+               id="companyCgpa"
+               placeholder="Minimum CGPA">
+
+        <button onclick="addCompany()">
+            Add Company
+        </button>
+
+    </div>
+
+    <!-- ================= VIEW COMPANIES ================= -->
+
+    <div class="section">
+
+        <h2>View Companies</h2>
+
+        <table id="companyTable">
+
+            <tr>
+
+                <th>ID</th>
+                <th>Company</th>
+                <th>Minimum CGPA</th>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+    <!-- ================= ELIGIBILITY ================= -->
+
+    <div class="section">
+
+        <h2>Placement Eligibility</h2>
+
+        <input type="text"
+               id="eligibilityCgpa"
+               placeholder="Enter Student CGPA">
+
+        <button onclick="checkEligibility()">
+            Check Eligibility
+        </button>
+
+        <ul id="eligibleCompanies">
+
+        </ul>
+
+    </div>
+
+    <!-- ================= INTERVIEW SCHEDULING ================= -->
+
+    <div class="section">
+
+        <h2>Schedule Interview</h2>
+
+        <input type="text"
+               id="interviewStudent"
+               placeholder="Student Name">
+
+        <input type="text"
+               id="interviewCompany"
+               placeholder="Company Name">
+
+        <input type="date"
+               id="interviewDate">
+
+        <button onclick="scheduleInterview()">
+            Schedule Interview
+        </button>
+
+    </div>
+
+    <!-- ================= VIEW INTERVIEWS ================= -->
+
+    <div class="section">
+
+        <h2>Interview Schedule</h2>
+
+        <table id="interviewTable">
+
+            <tr>
+
+                <th>Student</th>
+                <th>Company</th>
+                <th>Date</th>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+    let companies = [];
+
+    // ================= ADD STUDENT =================
+
+    function addStudent() {
+
+        let id =
+            document.getElementById(
+                "studentId").value;
+
+        let name =
+            document.getElementById(
+                "studentName").value;
+
+        let branch =
+            document.getElementById(
+                "studentBranch").value;
+
+        let cgpa =
+            document.getElementById(
+                "studentCgpa").value;
+
+        let table =
+            document.getElementById(
+                "studentTable");
+
+        let row = table.insertRow();
+
+        row.insertCell(0).innerHTML = id;
+        row.insertCell(1).innerHTML = name;
+        row.insertCell(2).innerHTML = branch;
+        row.insertCell(3).innerHTML = cgpa;
+
+        document.getElementById(
+            "studentId").value = "";
+
+        document.getElementById(
+            "studentName").value = "";
+
+        document.getElementById(
+            "studentBranch").value = "";
+
+        document.getElementById(
+            "studentCgpa").value = "";
+    }
+
+    // ================= ADD COMPANY =================
+
+    function addCompany() {
+
+        let id =
+            document.getElementById(
+                "companyId").value;
+
+        let name =
+            document.getElementById(
+                "companyName").value;
+
+        let cgpa =
+            document.getElementById(
+                "companyCgpa").value;
+
+        let table =
+            document.getElementById(
+                "companyTable");
+
+        let row = table.insertRow();
+
+        row.insertCell(0).innerHTML = id;
+        row.insertCell(1).innerHTML = name;
+        row.insertCell(2).innerHTML = cgpa;
+
+        companies.push({
+            companyName: name,
+            minCgpa: cgpa
+        });
+
+        document.getElementById(
+            "companyId").value = "";
+
+        document.getElementById(
+            "companyName").value = "";
+
+        document.getElementById(
+            "companyCgpa").value = "";
+    }
+
+    // ================= CHECK ELIGIBILITY =================
+
+    function checkEligibility() {
+
+        let studentCgpa =
+            document.getElementById(
+                "eligibilityCgpa").value;
+
+        let list =
+            document.getElementById(
+                "eligibleCompanies");
+
+        list.innerHTML = "";
+
+        for (let i = 0;
+             i < companies.length;
+             i++) {
+
+            if (studentCgpa >=
+                companies[i].minCgpa) {
+
+                let li =
+                    document.createElement("li");
+
+                li.innerHTML =
+                    companies[i].companyName;
+
+                list.appendChild(li);
+            }
+        }
+    }
+
+    // ================= SCHEDULE INTERVIEW =================
+
+    function scheduleInterview() {
+
+        let student =
+            document.getElementById(
+                "interviewStudent").value;
+
+        let company =
+            document.getElementById(
+                "interviewCompany").value;
+
+        let date =
+            document.getElementById(
+                "interviewDate").value;
+
+        let table =
+            document.getElementById(
+                "interviewTable");
+
+        let row = table.insertRow();
+
+        row.insertCell(0).innerHTML = student;
+        row.insertCell(1).innerHTML = company;
+        row.insertCell(2).innerHTML = date;
+
+        document.getElementById(
+            "interviewStudent").value = "";
+
+        document.getElementById(
+            "interviewCompany").value = "";
+
+        document.getElementById(
+            "interviewDate").value = "";
+    }
+
+</script>
+
+</body>
+</html>
